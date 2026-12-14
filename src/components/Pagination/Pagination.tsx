@@ -1,5 +1,5 @@
-import ReactPaginate from "react-paginate";
-import css from "./Pagination.module.css";
+import ReactPaginate from 'react-paginate';
+import css from './Pagination.module.css';
 
 export interface PaginationProps {
   currentPage: number;
@@ -8,7 +8,7 @@ export interface PaginationProps {
 }
 
 const Paginate =
-  typeof ReactPaginate === "function"
+  typeof ReactPaginate === 'function'
     ? ReactPaginate
     : (ReactPaginate as unknown as { default: typeof ReactPaginate }).default;
 

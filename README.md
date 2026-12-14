@@ -1,73 +1,57 @@
-# React + TypeScript + Vite
+# NoteHub (05-notehub)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Вебзастосунок для роботи з колекцією нотаток (отримання, створення, видалення, пошук та пагінація), створений у межах домашнього завдання №5.
 
-Currently, two official plugins are available:
+## Основні можливості
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Отримання пагінованого списку нотаток із бекенда (`page`, `perPage`).
+- Відкладений пошук нотаток за ключовим словом (`search`) із використанням `use-debounce`.
+- Перемикання сторінок через `react-paginate` (відображається, коли сторінок більше 1).
+- Створення нових нотаток у модальному вікні (`createPortal`, закриття по кліку на бекдроп та клавіші `Escape`) з формою на `Formik` і валідацією через `Yup`.
+- Видалення нотаток і автоматичне оновлення кешу серверних даних через `@tanstack/react-query`.
 
-## React Compiler
+## Стек технологій
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React, TypeScript, Vite
+- `@tanstack/react-query`
+- `axios`
+- `formik`, `yup`
+- `react-paginate`
+- `use-debounce`
+- `modern-normalize` та CSS-модулі
 
-## Expanding the ESLint configuration
+## Налаштування та запуск
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Встановіть залежності:
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
+```bash
+npm install
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+2. Створіть файл `.env` у корені проєкту на основі `.env.example` та додайте персональний ключ доступу з документації API:
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+```env
+VITE_NOTEHUB_TOKEN=ваш_токен
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
 ```
+
+3. Запустіть проєкт у режимі розробки:
+
+```bash
+npm run dev
+
+```
+
+4. Інші корисні команди:
+
+```bash
+npm run build
+npm run lint
+npx prettier --write .
+
+```
+
+## Посилання
+
+- Документація API: [https://notehub-public.goit.study/api/docs](https://notehub-public.goit.study/api/docs)

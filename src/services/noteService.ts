@@ -1,5 +1,5 @@
-import axios from "axios";
-import type { NewNote, Note } from "../types/note";
+import axios from 'axios';
+import type { NewNote, Note } from '../types/note';
 
 export interface FetchNotesParams {
   page?: number;
@@ -13,10 +13,10 @@ export interface FetchNotesResponse {
 }
 
 const noteApi = axios.create({
-  baseURL: "https://notehub-public.goit.study/api",
+  baseURL: 'https://notehub-public.goit.study/api',
 });
 
-noteApi.interceptors.request.use((config) => {
+noteApi.interceptors.request.use(config => {
   const token = import.meta.env.VITE_NOTEHUB_TOKEN;
 
   if (token) {
@@ -27,10 +27,10 @@ noteApi.interceptors.request.use((config) => {
 });
 
 export async function fetchNotes(
-  params: FetchNotesParams = {},
+  params: FetchNotesParams = {}
 ): Promise<FetchNotesResponse> {
   const { page = 1, perPage = 12, search } = params;
-  const response = await noteApi.get<FetchNotesResponse>("/notes", {
+  const response = await noteApi.get<FetchNotesResponse>('/notes', {
     params: {
       page,
       perPage,
@@ -42,7 +42,7 @@ export async function fetchNotes(
 }
 
 export async function createNote(newNote: NewNote): Promise<Note> {
-  const response = await noteApi.post<Note>("/notes", newNote);
+  const response = await noteApi.post<Note>('/notes', newNote);
   return response.data;
 }
 

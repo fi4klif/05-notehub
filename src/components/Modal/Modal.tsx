@@ -1,6 +1,6 @@
-import { useEffect, type MouseEvent, type ReactNode } from "react";
-import { createPortal } from "react-dom";
-import css from "./Modal.module.css";
+import { useEffect, type MouseEvent, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import css from './Modal.module.css';
 
 export interface ModalProps {
   children: ReactNode;
@@ -12,14 +12,14 @@ const modalRoot = document.body;
 function Modal({ children, onClose }: ModalProps) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === 'Escape') {
         onClose();
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
-      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [onClose]);
 
@@ -38,7 +38,7 @@ function Modal({ children, onClose }: ModalProps) {
     >
       <div className={css.modal}>{children}</div>
     </div>,
-    modalRoot,
+    modalRoot
   );
 }
 

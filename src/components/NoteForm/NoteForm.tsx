@@ -1,7 +1,7 @@
-import { Formik, Form, Field, ErrorMessage, type FormikHelpers } from "formik";
-import * as Yup from "yup";
-import type { NewNote, NoteTag } from "../../types/note";
-import css from "./NoteForm.module.css";
+import { Formik, Form, Field, ErrorMessage, type FormikHelpers } from 'formik';
+import * as Yup from 'yup';
+import type { NewNote, NoteTag } from '../../types/note';
+import css from './NoteForm.module.css';
 
 export interface NoteFormProps {
   onSubmit: (values: NewNote) => void | Promise<unknown>;
@@ -10,34 +10,34 @@ export interface NoteFormProps {
 }
 
 const NOTE_TAGS: NoteTag[] = [
-  "Todo",
-  "Work",
-  "Personal",
-  "Meeting",
-  "Shopping",
+  'Todo',
+  'Work',
+  'Personal',
+  'Meeting',
+  'Shopping',
 ];
 
 const noteValidationSchema = Yup.object({
   title: Yup.string()
-    .min(3, "Title must be at least 3 characters")
-    .max(50, "Title must be at most 50 characters")
-    .required("Title is required"),
-  content: Yup.string().max(500, "Content must be at most 500 characters"),
+    .min(3, 'Title must be at least 3 characters')
+    .max(50, 'Title must be at most 50 characters')
+    .required('Title is required'),
+  content: Yup.string().max(500, 'Content must be at most 500 characters'),
   tag: Yup.mixed<NoteTag>()
-    .oneOf(NOTE_TAGS, "Invalid tag")
-    .required("Tag is required"),
+    .oneOf(NOTE_TAGS, 'Invalid tag')
+    .required('Tag is required'),
 });
 
 const initialValues: NewNote = {
-  title: "",
-  content: "",
-  tag: "Todo",
+  title: '',
+  content: '',
+  tag: 'Todo',
 };
 
 function NoteForm({ onSubmit, onCancel, isSubmitting = false }: NoteFormProps) {
   const handleSubmit = async (
     values: NewNote,
-    actions: FormikHelpers<NewNote>,
+    actions: FormikHelpers<NewNote>
   ) => {
     try {
       await onSubmit(values);

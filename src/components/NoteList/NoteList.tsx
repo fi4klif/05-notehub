@@ -1,5 +1,5 @@
-import type { Note } from "../../types/note";
-import css from "./NoteList.module.css";
+import type { Note } from '../../types/note';
+import css from './NoteList.module.css';
 
 export interface NoteListProps {
   notes: Note[];
@@ -14,7 +14,7 @@ function NoteList({ notes, onDeleteNote, isDeleting = false }: NoteListProps) {
 
   return (
     <ul className={css.list}>
-      {notes.map((note) => (
+      {notes.map(note => (
         <li key={note.id} className={css.listItem}>
           <h2 className={css.title}>{note.title}</h2>
           <p className={css.content}>{note.content}</p>

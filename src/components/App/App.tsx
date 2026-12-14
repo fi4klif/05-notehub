@@ -1,23 +1,23 @@
-import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useDebouncedCallback } from "use-debounce";
-import { createNote, deleteNote, fetchNotes } from "../../services/noteService";
-import type { NewNote } from "../../types/note";
-import SearchBox from "../SearchBox/SearchBox";
-import Pagination from "../Pagination/Pagination";
-import NoteList from "../NoteList/NoteList";
-import Modal from "../Modal/Modal";
-import NoteForm from "../NoteForm/NoteForm";
-import Loader from "../Loader/Loader";
-import ErrorMessage from "../ErrorMessage/ErrorMessage";
-import css from "./App.module.css";
+import { useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useDebouncedCallback } from 'use-debounce';
+import { createNote, deleteNote, fetchNotes } from '../../services/noteService';
+import type { NewNote } from '../../types/note';
+import SearchBox from '../SearchBox/SearchBox';
+import Pagination from '../Pagination/Pagination';
+import NoteList from '../NoteList/NoteList';
+import Modal from '../Modal/Modal';
+import NoteForm from '../NoteForm/NoteForm';
+import Loader from '../Loader/Loader';
+import ErrorMessage from '../ErrorMessage/ErrorMessage';
+import css from './App.module.css';
 
 const PER_PAGE = 12;
 
 function App() {
   const [page, setPage] = useState<number>(1);
-  const [searchInput, setSearchInput] = useState<string>("");
-  const [debouncedSearch, setDebouncedSearch] = useState<string>("");
+  const [searchInput, setSearchInput] = useState<string>('');
+  const [debouncedSearch, setDebouncedSearch] = useState<string>('');
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const queryClient = useQueryClient();
@@ -45,20 +45,20 @@ function App() {
   };
 
   const { data, isLoading, isError, error } = useQuery({
-    queryKey: ["notes", page, PER_PAGE, debouncedSearch],
+    queryKey: ['notes', page, PER_PAGE, debouncedSearch],
     queryFn: () =>
       fetchNotes({
         page,
         perPage: PER_PAGE,
         search: debouncedSearch,
       }),
-    placeholderData: (previousData) => previousData,
+    placeholderData: previousData => previousData,
   });
 
   const createNoteMutation = useMutation({
     mutationFn: (newNote: NewNote) => createNote(newNote),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notes"] });
+      queryClient.invalidateQueries({ queryKey: ['notes'] });
       setIsModalOpen(false);
     },
   });
@@ -66,7 +66,7 @@ function App() {
   const deleteNoteMutation = useMutation({
     mutationFn: (noteId: string) => deleteNote(noteId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notes"] });
+      queryClient.invalidateQueries({ queryKey: ['notes'] });
     },
   });
 
@@ -100,7 +100,7 @@ function App() {
         {isError && (
           <ErrorMessage
             message={
-              error instanceof Error ? error.message : "Failed to load notes."
+              error instanceof Error ? error.message : 'Failed to load notes.'
             }
           />
         )}
