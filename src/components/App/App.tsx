@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { useDebouncedCallback } from 'use-debounce';
-import { createNote, deleteNote, fetchNotes } from '../../services/noteService';
-import type { NewNote } from '../../types/note';
+import { fetchNotes } from '../../services/noteService';
 import SearchBox from '../SearchBox/SearchBox';
 import Pagination from '../Pagination/Pagination';
 import NoteList from '../NoteList/NoteList';
@@ -19,8 +18,6 @@ function App() {
   const [searchInput, setSearchInput] = useState<string>('');
   const [debouncedSearch, setDebouncedSearch] = useState<string>('');
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-
-  const queryClient = useQueryClient();
 
   const updateDebouncedSearch = useDebouncedCallback((value: string) => {
     setDebouncedSearch(value.trim());
@@ -55,29 +52,6 @@ function App() {
     placeholderData: previousData => previousData,
   });
 
-  const createNoteMutation = useMutation({
-    mutationFn: (newNote: NewNote) => createNote(newNote),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['notes'] });
-      setIsModalOpen(false);
-    },
-  });
-
-  const deleteNoteMutation = useMutation({
-    mutationFn: (noteId: string) => deleteNote(noteId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['notes'] });
-    },
-  });
-
-  const handleCreateNote = async (values: NewNote) => {
-    await createNoteMutation.mutateAsync(values);
-  };
-
-  const handleDeleteNote = (noteId: string) => {
-    deleteNoteMutation.mutate(noteId);
-  };
-
   const notes = data?.notes ?? [];
   const totalPages = data?.totalPages ?? 0;
 
@@ -85,11 +59,13 @@ function App() {
     <div className={css.app}>
       <header className={css.toolbar}>
         <SearchBox value={searchInput} onChange={handleSearchChange} />
-        <Pagination
-          currentPage={page}
-          totalPages={totalPages}
-          onPageChange={handlePageChange}
-        />
+        {totalPages > 1 && (
+          <Pagination
+            currentPage={page}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
+        )}
         <button type="button" className={css.button} onClick={handleOpenModal}>
           Create note +
         </button>
@@ -105,21 +81,13 @@ function App() {
           />
         )}
         {!isLoading && !isError && notes.length > 0 && (
-          <NoteList
-            notes={notes}
-            onDeleteNote={handleDeleteNote}
-            isDeleting={deleteNoteMutation.isPending}
-          />
+          <NoteList notes={notes} />
         )}
       </main>
 
       {isModalOpen && (
         <Modal onClose={handleCloseModal}>
-          <NoteForm
-            onSubmit={handleCreateNote}
-            onCancel={handleCloseModal}
-            isSubmitting={createNoteMutation.isPending}
-          />
+          <NoteForm onSuccess={handleCloseModal} onCancel={handleCloseModal} />
         </Modal>
       )}
     </div>

@@ -1,16 +1,21 @@
-import ReactPaginate from 'react-paginate';
+import type { ComponentType } from 'react';
+import type { ReactPaginateProps } from 'react-paginate';
+import ReactPaginateModule from 'react-paginate';
 import css from './Pagination.module.css';
+
+type ModuleWithDefault<T> = { default: T };
+
+const ReactPaginate = (
+  ReactPaginateModule as unknown as ModuleWithDefault<
+    ComponentType<ReactPaginateProps>
+  >
+).default;
 
 export interface PaginationProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
 }
-
-const Paginate =
-  typeof ReactPaginate === 'function'
-    ? ReactPaginate
-    : (ReactPaginate as unknown as { default: typeof ReactPaginate }).default;
 
 function Pagination({
   currentPage,
@@ -26,7 +31,7 @@ function Pagination({
   };
 
   return (
-    <Paginate
+    <ReactPaginate
       pageCount={totalPages}
       forcePage={currentPage - 1}
       onPageChange={handlePageClick}
